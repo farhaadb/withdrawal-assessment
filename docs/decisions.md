@@ -91,7 +91,7 @@ The key decisions behind the withdrawal service: what I decided, why, and what i
 ## 13. Simple structure, two seams
 **Decision:** I kept the structure to two short chains, controller → store → Postgres for requests and relay → publisher → SNS for events, with only two interfaces (`IWithdrawalStore` and `IEventPublisher`).
 
-**Why:** The original put HTTP, SQL, business logic and the SNS client all in one controller, so none of it could be tested or reconfigured. The brief warns against over-engineering, so I only added an interface where the code talks to something external, which is exactly where a fake is useful in tests. Rules that stand on their own live in domain types (`Amount`, the replay rule) and in database constraints. The controller, replay rule, event JSON and SNS batching can all be unit tested without a database.
+**Why:** The original put HTTP, SQL, business logic and the SNS client all in one controller, so none of it could be tested or reconfigured. The assessment asks for judgment about the right level of complexity, so I only added an interface where the code talks to something external, which is exactly where a fake is useful in tests. Rules that stand on their own live in domain types (`Amount`, the replay rule) and in database constraints. The controller, replay rule, event JSON and SNS batching can all be unit tested without a database.
 
 **Trade-off:** The SQL itself still needs an integration test against a real Postgres.
 
